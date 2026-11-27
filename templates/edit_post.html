@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="center">
+        <h1>Edit Post</h1>
+
+        <form method="POST">
+            <label>Title:</label>
+            <input type="text" name="title" value="{{ post.title }}" required>
+
+            <label>Content:</label>
+            <textarea name="content" required>{{ post.content }}</textarea>
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <a href="{{ url_for('post', post_id=post.id) }}">Cancel</a>
+
+        {% if current_user.is_authenticated and current_user.id|int == post.author_id|int %}
+    <a href="{{ url_for('edit_post', post_id=post.id) }}">Edit Post</a>
+{% endif %}
+    </div>
+</body>
+</html>

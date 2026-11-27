@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My blog</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="buttons">
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('add_post') }}" class="btn">
+                Add New Post
+            </a>
+        <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn">Login</a>
+            <a href="{{ url_for('register') }}" class="btn">Register</a>
+        {% endif %}
+    </div>
+<div class="blog">
+    {% for post in posts %}
+        <div class="card">
+            <h2>
+                <a href="{{ url_for('post', post_id=post.id) }}">
+                    {{ post.title }}
+                </a>
+            </h2>
+
+            <p>{{ post.content }}</p>
+
+            {% if current_user.is_authenticated %}
+                <form method="POST" action="{{ url_for('like_post', post_id=post.id) }}">
+                    <button type="submit">
+                        {% if post.id in post.liked_posts %}
+                             <img src="/static/like.png" height="25" alt="Liked">
+                        {% else %}
+                             <img src="/static/no_like.png" height="25" alt="Not liked">
+                        {% endif %}
+                         <span>{{ post.likes }}</span>
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    {% endfor %}
+    </div>
+</body>
+</html>
