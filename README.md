@@ -34,8 +34,6 @@ This is a blog site I built with Python and Flask. People can sign up, log in, s
 
 - CSS
 
-- Werkzeug
-
 ## How It Works
 
 1. Sign up for an account or log in.
